@@ -13,11 +13,11 @@ def test_readme_spoken_h1_is_loop_engine():
     assert "agent-loop-engine" in README
 
 
-def test_readme_first_screen_matches_top100_craft():
+def test_readme_opens_with_a_reproducible_example():
     pip_at = README.find("pip install")
-    interview_at = README.find("Interview pack")
+    notes_at = README.find("docs/INTERVIEW.md")
     problem_at = README.find("## The problem")
-    assert 0 <= pip_at < interview_at
+    assert 0 <= pip_at < notes_at
     assert 0 <= pip_at < problem_at
     head = "\n".join(README.splitlines()[:22])
     assert "# loop-engine" in head
@@ -28,7 +28,7 @@ def test_readme_first_screen_matches_top100_craft():
     assert "loop-engine tick" in head
     assert "action : repair" in head
     assert "gate 'tests' is red; no new work on a broken base" in head
-    assert "Interview pack" not in head
+    assert "docs/INTERVIEW.md" not in head
     assert "\u2014" not in head
 
 

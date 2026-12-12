@@ -1,14 +1,12 @@
 # loop-engine
 
-**An agent on a long project keeps adding features while the tests are failing, because nothing outside the chat tells it to repair first.**
+What should an agent do when its next ticket is ready and the test suite is broken?
+
+Run one decision at a time. The engine reads a Markdown backlog, runs the checks you choose and records its recommendation in a journal. With the deliberately failing test below, it picks `repair` and leaves the next ticket alone.
+
+[Read the backlog](examples/LOOP_STATE.md) · [Inspect the failing check](examples/fail_gate.py)
 
 [![CI](https://github.com/homayoun-safarpour/agent-loop-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/homayoun-safarpour/agent-loop-engine/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-
-Agent reliability: decide one next action for an agent loop from a markdown backlog and exit-code gates, and journal it.
-
-loop-engine is a small command-line tool that reads a markdown backlog, runs the quality gates a team names, and prints one next action. We built it because an agent on a long project can keep adding features while its tests fail, and a rule written in a prompt to stop this cannot be unit-tested. Given the gate results, it applies fixed rules in order: a failing gate means repair, a backlog head untouched for more than two days is skipped in favour of the cheapest open item, and otherwise the next item is taken. It prints the action, target and reason, appends them to a journal, and exits 0.
 
 ```bash
 git clone https://github.com/homayoun-safarpour/agent-loop-engine
@@ -26,7 +24,7 @@ That command exits 0, because a decision was made, and it appends the decision t
 
 ![agent-loop-engine: backlog + gate results is checked by a red gate means repair; the result is repair with exit 0](docs/readme-flow.svg)
 
-[How it works](#how-it-works) · [Results](#what-each-result-means) · [Limits](#limits) · [Interview pack](docs/INTERVIEW.md) · [Cite](#citation) · Part of [a small open stack for checking AI agents and their judges](https://homayoun-safarpour.github.io)
+[How it works](#how-it-works) · [Exit codes](#what-each-result-means) · [Limits](#limits) · [More projects](https://homayoun-safarpour.github.io/#projects)
 
 ## What each result means
 
@@ -100,7 +98,7 @@ The journal entry for the green-gate tick (path set with `--journal`):
 - reason: head item stale 111d (> 2d); momentum beats order, taking the cheapest open item
 ```
 
-Interview pack: [docs/INTERVIEW.md](docs/INTERVIEW.md). Claim limits: [docs/RELIABILITY_CARD.md](docs/RELIABILITY_CARD.md). Before automating a loop, the [field guide](docs/FIELD_GUIDE.md) and the blank contract in [`examples/loop_contract/`](examples/loop_contract/) list five decisions to make first.
+[Walk through a scheduling decision](docs/INTERVIEW.md). [Reliability notes](docs/RELIABILITY_CARD.md). Before automating a loop, the [field guide](docs/FIELD_GUIDE.md) and the blank contract in [`examples/loop_contract/`](examples/loop_contract/) list five decisions to make first.
 
 ## Limits
 
